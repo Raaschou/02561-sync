@@ -35,10 +35,12 @@ fn main_vs(@location(0) inPos: vec4f) -> VSOut {
     let w_r = normalize(2.0 * (dot(w_i, normal)) * normal - w_i);
     let w_o = normalize(-(uniforms.view * inPos).xyz);
 
+    // Check so specular highlight isn't drawn in shadowat high subdivisions
+    let specular = select(0.0, pow(max(dot(w_r, w_o), 0.0), uniforms.s), cos_theta > 0.0);
+
     // Phong
     // we assume L_i = L_e, = 1 and k_a = k_d
-    let L_phong = uniforms.k_s * specularColor * uniforms.L_e
-        * pow(max(dot(w_r, w_o), 0), uniforms.s);
+    let L_phong = uniforms.k_s * specularColor * uniforms.L_e * specular;
     let L_rd = uniforms.k_d * diffuseColor * uniforms.L_e * max(cos_theta, 0);
     let L_ra = uniforms.k_d * diffuseColor * uniforms.L_a;
     let L_o = L_rd + L_phong + L_ra;
