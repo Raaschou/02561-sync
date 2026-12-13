@@ -291,7 +291,7 @@ OBJDoc.prototype.getDrawingInfo = function () {
   var normals = new Float32Array(numVertices * 4);
   var colors = new Float32Array(numVertices * 4);
   var indices = new Uint32Array(numIndices);
-  var texCoords = new Float32Array(numVertices * 3); // Only has u,v,w coords
+  if (this.texCoords.length !== 0) var texCoords = new Float32Array(numVertices * 3); // Only has u,v,w coords
 
   // Set vertex, normal and color
   var index_indices = 0;
@@ -317,10 +317,12 @@ OBJDoc.prototype.getDrawingInfo = function () {
         colors[vIdx * 4 + 2] = color.b;
         colors[vIdx * 4 + 3] = color.a;
         // Copy texCoords
-        var texCoord = this.texCoords[vIdx];
-        texCoords[vIdx * 3 + 0] = texCoord.u;
-        texCoords[vIdx * 3 + 1] = texCoord.v;
-        texCoords[vIdx * 3 + 2] = 0.0 // default w for texCoords
+        if (this.texCoords.length !== 0) {
+          var texCoord = this.texCoords[vIdx];
+          texCoords[vIdx * 3 + 0] = texCoord.u;
+          texCoords[vIdx * 3 + 1] = texCoord.v;
+          texCoords[vIdx * 3 + 2] = 0.0 // default w for texCoords
+        }
         // Copy normal
         var nIdx = face.nIndices[k];
         if (nIdx >= 0) {

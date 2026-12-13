@@ -54,7 +54,7 @@ async function main() {
     let k_d = parseFloat(diffusionSlider.value)
     let k_s = parseFloat(specularSlider.value)
     let s = parseFloat(shinySlider.value)
-    console.log("L_e: ", L_e, "L_a: ", L_a, "k_d: ", k_d, "k_s: ", k_s, "s: ", s,)
+
     emissionSlider.addEventListener("input", function () { L_e = parseFloat(emissionSlider.value); if (!orbiting) animate(); })
     ambianceSlider.addEventListener("input", function () { L_a = parseFloat(ambianceSlider.value); if (!orbiting) animate(); })
     diffusionSlider.addEventListener("input", function () { k_d = parseFloat(diffusionSlider.value); if (!orbiting) animate(); })
@@ -81,11 +81,6 @@ async function main() {
     var indices = obj.indices;
     let normals = unpackVec3(obj.normals); // normals are named colors from week 4
     let colors = unpackVec3(obj.colors)
-
-    console.log(positions)
-    console.log(indices)
-    console.log(normals)
-    console.log(colors)
 
 
     let indexBuffer = device.createBuffer({
