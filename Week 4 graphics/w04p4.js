@@ -220,20 +220,17 @@ async function main() {
     }
 
     function animate() {
-        let eye;
-        if (orbiting) {
-            orbitAngle += 0.01
-            // Rotate the eye space around sphere
-            // radius = 5.0 
-            eye = vec3(radius * Math.sin(orbitAngle), 0.0, radius * Math.cos(orbitAngle))
-        } else {
-            eye = vec3(0.5, 0.5, 5.0)
-        }
+        let eye = vec3(radius * Math.sin(orbitAngle), 0.0, radius * Math.cos(orbitAngle))
         const view = lookAt(eye, lookat, up);
         const mvp = mult(P, view);
-
         updateUniforms(mvp, view)
-        if (orbiting) requestAnimationFrame(animate)
+
+        if (orbiting) {
+            orbitAngle += 0.01
+
+        }
+
+        requestAnimationFrame(animate)
         render()
     }
 
@@ -264,7 +261,6 @@ async function main() {
     })
     orbitButton.addEventListener("click", function () {
         orbiting = !orbiting
-        requestAnimationFrame(animate)
     })
 
 

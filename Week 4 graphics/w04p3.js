@@ -170,25 +170,15 @@ async function main() {
 
 
     function animate() {
+        let eye = vec3(radius * Math.sin(orbitAngle), 0.0, radius * Math.cos(orbitAngle))
+        const view = lookAt(eye, lookat, up);
+        const mvp = mult(P, view);
 
+        device.queue.writeBuffer(uniformBuffer, 0, flatten(mvp));
         if (orbiting) {
             orbitAngle += 0.01
-            // Rotate the eye space around sphere
-            // radius = 5.0 
-            let eye = vec3(radius * Math.sin(orbitAngle), 0.0, radius * Math.cos(orbitAngle))
-            const view = lookAt(eye, lookat, up);
-            const mvp = mult(P, view);
-
-            device.queue.writeBuffer(uniformBuffer, 0, flatten(mvp));
-            requestAnimationFrame(animate)
-        } else {
-            let eye = vec3(0.5, 0.5, 5.0)
-
-            const view = lookAt(eye, lookat, up);
-
-            const mvp = mult(P, view);
-            device.queue.writeBuffer(uniformBuffer, 0, flatten(mvp));
         }
+        requestAnimationFrame(animate)
         render()
     }
 
@@ -219,7 +209,6 @@ async function main() {
     })
     orbitButton.addEventListener("click", function () {
         orbiting = !orbiting
-        requestAnimationFrame(animate)
     })
 
 
