@@ -12,6 +12,49 @@
 
 <body>
     <canvas width="512" height="512"></canvas>
+    <div>
+        <p>
+            From line 148 to 183 in w03p2.js <br>
+            // T1 and R1 was used with non-zero values, when I hadn't quite figured out the view vectors<br>
+            // They do nothing <br>
+            let T1 = translate(0.0, 0.0, 0.0);<br>
+            let R1 = rotateX(0)<br>
+
+            // T2 moves the cube out of the way of the first cube, -1.0 in x and y direction, so right and down in the
+            field<br>
+            let T2 = translate(-1.0, -1.0, 0.0);<br>
+            // Resulting matrix from T1<br>
+            // 1.0 0.0 0.0 -1.0 <br>
+            // 0.0 1.0 0.0 -1.0 <br>
+            // 0.0 0.0 1.0 0.0<br>
+            // 0.0 0.0 0.0 1.0<br>
+
+            // R2 rotates the cube 45 degrees only in the y plane, <br>
+            // thereby creating 2 sets of parallel lines, i.e. 2 point perspective<br>
+            let R2 = rotateY(45)<br>
+            // Resulting matrix from T2<br>
+            // cos(radians(45)) 0.0 -sin(radians(45)) 0.0 <br>
+            // 0.0 1.0 0.0 0.0 <br>
+            // sin(radians(45)) 0.0 cos(radians(45)) 0.0<br>
+            // 0.0 0.0 0.0 1.0<br>
+
+            // Same concept as T2, but I also move the cube closer to the eye view by using -2.0 in the z direction<br>
+            let T3 = translate(1.5, 1.0, -2.0);<br>
+            // Resulting matrix from T3<br>
+            // 1.0 0.0 0.0 1.5 <br>
+            // 0.0 1.0 0.0 1.0 <br>
+            // 0.0 0.0 1.0 -2.0<br>
+            // 0.0 0.0 0.0 1.0<br>
+            // R3 rotates the cube in the y and x plane creating 3 sets of parallel line, creating 3 point
+            perspective<br>
+            let R3 = mult(rotateY(45), rotateX(-30))<br>
+            // Resulting matrix from T2<br>
+            // cos(radians(45)) 0.0 -sin(radians(45)) 0.0 <br>
+            // 0.0 cos(radians(30)) sin(radians(30)) 0.0 <br>
+            // sin(radians(45) -sin(radians(30)) cos(radians(30))*cos(radians(45))) 0.0<br>
+            // 0.0 0.0 0.0 1.0<br>
+        </p>
+    </div>
 </body>
 
 </html>

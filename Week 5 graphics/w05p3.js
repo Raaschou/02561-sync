@@ -55,11 +55,11 @@ async function main() {
     let k_s = parseFloat(specularSlider.value)
     let s = parseFloat(shinySlider.value)
     console.log("L_e: ", L_e, "L_a: ", L_a, "k_d: ", k_d, "k_s: ", k_s, "s: ", s,)
-    emissionSlider.addEventListener("input", function () { L_e = parseFloat(emissionSlider.value); if (!orbiting) animate(); })
-    ambianceSlider.addEventListener("input", function () { L_a = parseFloat(ambianceSlider.value); if (!orbiting) animate(); })
-    diffusionSlider.addEventListener("input", function () { k_d = parseFloat(diffusionSlider.value); if (!orbiting) animate(); })
-    specularSlider.addEventListener("input", function () { k_s = parseFloat(specularSlider.value); if (!orbiting) animate(); })
-    shinySlider.addEventListener("input", function () { s = parseFloat(shinySlider.value); if (!orbiting) animate(); })
+    emissionSlider.addEventListener("input", function () { L_e = parseFloat(emissionSlider.value); })
+    ambianceSlider.addEventListener("input", function () { L_a = parseFloat(ambianceSlider.value); })
+    diffusionSlider.addEventListener("input", function () { k_d = parseFloat(diffusionSlider.value); })
+    specularSlider.addEventListener("input", function () { k_s = parseFloat(specularSlider.value); })
+    shinySlider.addEventListener("input", function () { s = parseFloat(shinySlider.value); })
 
 
     // Scene setup
@@ -209,20 +209,16 @@ async function main() {
     }
 
     function animate() {
-        let eye;
-        if (orbiting) {
-            orbitAngle += 0.01
-            // Rotate the eye space around sphere
-            // radius = 5.0 
-            eye = vec3(radius * Math.sin(orbitAngle), 0.5, radius * Math.cos(orbitAngle))
-        } else {
-            eye = vec3(0.5, 0.5, radius)
-        }
+        let eye = vec3(radius * Math.sin(orbitAngle), 0.5, radius * Math.cos(orbitAngle))
         const view = lookAt(eye, lookat, up);
         const mvp = mult(P, view);
 
         updateUniforms(mvp, view)
-        if (orbiting) requestAnimationFrame(animate)
+        if (orbiting) {
+            orbitAngle += 0.01
+        }
+
+        requestAnimationFrame(animate)
         render()
     }
 
@@ -253,7 +249,6 @@ async function main() {
     })
     orbitButton.addEventListener("click", function () {
         orbiting = !orbiting
-        requestAnimationFrame(animate)
     })
 
 

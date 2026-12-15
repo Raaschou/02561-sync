@@ -146,7 +146,7 @@ async function main() {
     );
 
     // T1 and R1 was used with non-zero values, when I hadn't quite figured out the view vectors
-    // They do nothing :)
+    // They do nothing 
     let T1 = translate(0.0, 0.0, 0.0);
     let R1 = rotateX(0)
 
@@ -179,7 +179,7 @@ async function main() {
     // Resulting matrix from T2
     // cos(radians(45)) 0.0 -sin(radians(45)) 0.0 
     // 0.0 cos(radians(30)) sin(radians(30)) 0.0 
-    // sin(radians(45) -sin(radians(30)) cos(radians(30))*cos(radians(45))  0.0
+    // sin(radians(45) -sin(radians(30)) cos(radians(30))*cos(radians(45)))  0.0
     // 0.0 0.0 0.0  1.0
 
     const view = lookAt(eye, lookat, up);

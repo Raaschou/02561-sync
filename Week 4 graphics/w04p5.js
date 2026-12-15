@@ -39,11 +39,11 @@ async function main() {
     let k_s = parseFloat(specularSlider.value)
     let s = parseFloat(shinySlider.value)
     console.log("L_e: ", L_e, "L_a: ", L_a, "k_d: ", k_d, "k_s: ", k_s, "s: ", s,)
-    emissionSlider.addEventListener("input", function () { L_e = parseFloat(emissionSlider.value); if (!orbiting) animate(); })
-    ambianceSlider.addEventListener("input", function () { L_a = parseFloat(ambianceSlider.value); if (!orbiting) animate(); })
-    diffusionSlider.addEventListener("input", function () { k_d = parseFloat(diffusionSlider.value); if (!orbiting) animate(); })
-    specularSlider.addEventListener("input", function () { k_s = parseFloat(specularSlider.value); if (!orbiting) animate(); })
-    shinySlider.addEventListener("input", function () { s = parseFloat(shinySlider.value); if (!orbiting) animate(); })
+    emissionSlider.addEventListener("input", function () { L_e = parseFloat(emissionSlider.value); })
+    ambianceSlider.addEventListener("input", function () { L_a = parseFloat(ambianceSlider.value); })
+    diffusionSlider.addEventListener("input", function () { k_d = parseFloat(diffusionSlider.value); })
+    specularSlider.addEventListener("input", function () { k_s = parseFloat(specularSlider.value); })
+    shinySlider.addEventListener("input", function () { s = parseFloat(shinySlider.value); })
 
 
     // Scene setup
