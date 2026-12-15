@@ -257,7 +257,6 @@ async function main() {
     })
     orbitButton.addEventListener("click", function () {
         orbiting = !orbiting
-        requestAnimationFrame(animate)
     })
 
 

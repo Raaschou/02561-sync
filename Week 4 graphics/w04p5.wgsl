@@ -8,7 +8,6 @@ struct Uniforms {
     mvp: mat4x4f,
     view: mat4x4f,
     L_e: vec3f,
-    _pad0: f32,
     L_a: vec3f,
     k_d: f32,
     k_s: f32,

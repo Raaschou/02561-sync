@@ -13,7 +13,6 @@
 
 <body>
     <canvas width="512" height="512"></canvas>
-
     <div>
         <label for="L_e">Emitted radiance (L_e) 0.0</label>
         <input type="range" , id="L_e" , min="0.0" , max="2.0" , step="0.05">2.0</input>
@@ -28,13 +27,58 @@
         <input type="range" , id="k_s" , min="0.0" , max="1.0" , step="0.05">1.0</input>
         <br>
         <label for="s">Shininess (s) 0.0</label>
-        <input type="range" , id="s" , min="0.0" , max="1000" , step="10">1e3</input>
+        <input type="range" , id="s" , min="0.0" , max="1000" , step="1" , value="10">1e3</input>
     </div>
     <br>
     <div>
         <button id="subdivide">Subdivide</button>
         <button id="coarsen">Coarsen</button>
         <button id="orbit">Orbit</button>
+
+    </div>
+    <div>
+        <p>w04p6
+            <br>
+            a)
+            <br>
+            Flat shading shades per polygon, while Gouraud and Phong interpolates. <br> Gouraud is the step up
+            from flat shading and interpolates the shading between the vertices. <br> Phong shades per pixel
+            which gives a more accurate shading. This difference is very clear looking <br>at the specular hightlight
+            between part 4 and 5, with the Gouraud highlight at low subdivisions <br>being triangular. So Phong is
+            definitely preferable for simulating highlights.
+            <br>
+
+            b)
+            <br>
+            A point light is a point in space emitting light in all directions, while a directional light is a<br>
+            closer
+            approximation of the sun with all rays going in one direction, parallel to eachother, <br>due to the
+            theoretical
+            distance of light source and object.
+            <br>
+
+            c)
+            <br>
+            Not with the lighting models we use in these exercises, because they are based on the geometry of
+            the objects.
+            <br>
+
+            d)
+            <br>
+            The specular highlight dissapears.
+            <br>
+
+            e)
+            <br>
+            The specular hightlight decreases in size (and increases in size, if the exponent is decreased).
+            <br>
+
+            f)
+            <br>
+            World space.
+            <br>
+
+        </p>
     </div>
 </body>
 
