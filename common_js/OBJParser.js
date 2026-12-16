@@ -100,7 +100,7 @@ OBJDoc.prototype.parse = async function (fileString, scale, reverse) {
         currentObject.addFace(face);
         continue; // Go to the next line
       case 'vt': // Read texture coordinates
-        var texCoord = this.parseTexCoord(sp, scale);
+        var texCoord = this.parseTexCoord(sp);
         this.texCoords.push(texCoord);
         continue;
     }
@@ -141,9 +141,9 @@ OBJDoc.prototype.parseUsemtl = function (sp) {
   return sp.getWord();
 }
 
-OBJDoc.prototype.parseTexCoord = function (sp, scale) {
-  var u = sp.getFloat() * scale;
-  var v = sp.getFloat() * scale;
+OBJDoc.prototype.parseTexCoord = function (sp) {
+  var u = sp.getFloat();
+  var v = sp.getFloat();
   return (new TexCoord(u, v));
 }
 
@@ -158,6 +158,12 @@ OBJDoc.prototype.parseFace = function (sp, materialName, vertices, reverse) {
       var vi = parseInt(subWords[0]) - 1;
       if (!isNaN(vi))
         face.vIndices.push(vi);
+    }
+    if (subWords.length >= 2) {
+      var ti = parseInt(subWords[1]) - 1;
+      face.tIndices.push(ti);
+    } else {
+      face.tIndices.push(-1);
     }
     if (subWords.length >= 3) {
       var ni = parseInt(subWords[2]) - 1;
@@ -208,6 +214,7 @@ OBJDoc.prototype.parseFace = function (sp, materialName, vertices, reverse) {
     var n = face.vIndices.length - 2;
     var newVIndices = new Array(n * 3);
     var newNIndices = new Array(n * 3);
+    var newTIndices = new Array(n * 3);
     for (var i = 0; i < n; i++) {
       newVIndices[i * 3 + 0] = face.vIndices[0];
       newVIndices[i * 3 + 1] = face.vIndices[i + 1];
@@ -215,9 +222,13 @@ OBJDoc.prototype.parseFace = function (sp, materialName, vertices, reverse) {
       newNIndices[i * 3 + 0] = face.nIndices[0];
       newNIndices[i * 3 + 1] = face.nIndices[i + 1];
       newNIndices[i * 3 + 2] = face.nIndices[i + 2];
+      newTIndices[i * 3 + 0] = face.tIndices[0];
+      newTIndices[i * 3 + 1] = face.tIndices[i + 1];
+      newTIndices[i * 3 + 2] = face.tIndices[i + 2];
     }
     face.vIndices = newVIndices;
     face.nIndices = newNIndices;
+    face.tIndices = newTIndices;
   }
   face.numIndices = face.vIndices.length;
 
@@ -291,7 +302,7 @@ OBJDoc.prototype.getDrawingInfo = function () {
   var normals = new Float32Array(numVertices * 4);
   var colors = new Float32Array(numVertices * 4);
   var indices = new Uint32Array(numIndices);
-  if (this.texCoords.length !== 0) var texCoords = new Float32Array(numVertices * 3); // Only has u,v,w coords
+  if (this.texCoords.length !== 0) var texCoords = new Float32Array(numVertices * 2); // Only has u,v,w coords
 
   // Set vertex, normal and color
   var index_indices = 0;
@@ -317,11 +328,12 @@ OBJDoc.prototype.getDrawingInfo = function () {
         colors[vIdx * 4 + 2] = color.b;
         colors[vIdx * 4 + 3] = color.a;
         // Copy texCoords
+        var tIdx = face.tIndices[k];
         if (this.texCoords.length !== 0) {
-          var texCoord = this.texCoords[vIdx];
+          var texCoord = this.texCoords[tIdx];
           texCoords[vIdx * 3 + 0] = texCoord.u;
           texCoords[vIdx * 3 + 1] = texCoord.v;
-          texCoords[vIdx * 3 + 2] = 0.0 // default w for texCoords
+          texCoord[vIdx * 3 + 1] = 0.0;
         }
         // Copy normal
         var nIdx = face.nIndices[k];
@@ -428,6 +440,7 @@ var Face = function (materialName) {
   if (materialName == null) this.materialName = "";
   this.vIndices = new Array(0);
   this.nIndices = new Array(0);
+  this.tIndices = new Array(0);
 }
 
 //------------------------------------------------------------------------------
