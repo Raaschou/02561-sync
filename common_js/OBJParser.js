@@ -329,8 +329,8 @@ OBJDoc.prototype.getDrawingInfo = function () {
         colors[vIdx * 4 + 3] = color.a;
         // Copy texCoords
         var tIdx = face.tIndices[k];
-        // Avoid not rendering, if obj files doesn't have vt's
-        if (this.texCoords.length !== 0) {
+        // Only fill coordinates, if they are in OBJ file
+        if (this.texCoords.length > 0) {
           var texCoord = this.texCoords[tIdx];
           texCoords[vIdx * 3 + 0] = texCoord.u;
           texCoords[vIdx * 3 + 1] = texCoord.v;
